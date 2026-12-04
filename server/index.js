@@ -58,6 +58,7 @@ const app = express()
 const PORT = Number(process.env.PORT || 4000)
 
 app.disable('x-powered-by')
+app.set('trust proxy', 1)
 
 // Security middleware (urutan penting!)
 app.use((req, res, next) => { console.log('[mw] start', req.path); next() })
